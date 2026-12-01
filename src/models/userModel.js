@@ -49,7 +49,7 @@ const getUserById = async (userID) => {
     });
     return user;
   } catch (err) {
-    console.log(`No user with ${id}exists`);
+    console.log(`No user with ${userID}exists`);
     throw err;
   }
 };
