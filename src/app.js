@@ -1,5 +1,7 @@
 import express from "express";
-import router from "./routes/index.js";
+import passport from "./config/passport.js";
+import routes from "./routes/index.js";
+import { errorMiddleware } from "./middlewares/errorMiddleware.js";
 
 const app = express();
 
@@ -9,7 +11,12 @@ app.use(express.urlencoded({ extended: true }));
 //Parse incoming json request
 app.use(express.json());
 
+//Initialize Passport
+app.use(passport.initialize());
+
 //Routes
-app.use("/", router);
+app.use("/users", routes.user);
+app.use("/messsages", routes.message);
+app.use(errorMiddleware);
 
 export default app;
