@@ -5,7 +5,7 @@ const register = async (req, res, next) => {
     const user = await authService.registerUser(req.body);
     return res
       .status(201)
-      .json({ success: true, message: "User registered successfully" });
+      .json({ success: true, message: "User registered successfully", user });
   } catch (err) {
     next(err);
   }
