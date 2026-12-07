@@ -1,15 +1,47 @@
 import { Router } from "express";
-import createMessage from "../models/messageModel.js";
+import { authenticate } from "../middlewares/authMiddleware.js";
+import {
+  validateSendMessage,
+  validateEditMessage,
+  validateIdParam,
+} from "../middlewares/validateMiddleware.js";
+import {
+  sendMessage,
+  getDirectMessages,
+  getConversationMessages,
+  editMessage,
+  markMessageRead,
+  markConversationRead,
+  deleteMessage,
+} from "../controllers/messageController.js";
 
 const router = Router();
 
-router.post("/", async (req, res) => {
-  const { senderId, recipientId, content } = req.body;
-  const message = await createMessage(senderId, recipientId, content);
-  if (message) {
-    return res.status(500).json({ message: "Error creating user message" });
-  }
-  return res.status(200).json({ message });
-});
+router.use(authenticate);
+
+router.post("/", validateSendMessage, sendMessage);
+router.get(
+  "/conversation/:userId",
+  validateIdParam("userId"),
+  getDirectMessages,
+);
+router.get(
+  "/conversations/:conversationId",
+  validateIdParam("conversationId"),
+  getConversationMessages,
+);
+router.patch(
+  "/conversations/:conversationId/read",
+  validateIdParam("conversationId"),
+  markConversationRead,
+);
+router.patch("/:messageId/read", validateIdParam("messageId"), markMessageRead);
+router.patch(
+  "/:messageId",
+  validateIdParam("messageId"),
+  validateEditMessage,
+  editMessage,
+);
+router.delete("/:messageId", validateIdParam("messageId"), deleteMessage);
 
 export default router;
