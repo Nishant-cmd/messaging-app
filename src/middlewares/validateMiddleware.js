@@ -5,7 +5,7 @@ const handleValidationErrors = (req, res, next) => {
   if (!errors.isEmpty()) {
     return res
       .status(400)
-      .json({ message: "Validation failed", erros: errors.array() });
+      .json({ message: "Validation failed", errors: errors.array() });
   }
   next();
 };
@@ -19,7 +19,7 @@ const usernameRules = (field = "username", optional = false) => {
     .isAlphanumeric()
     .withMessage("Username must contain only letters and numbers")
     .isLength({ min: 4, max: 10 })
-    .withMessage("Username must be between 4 and 30 characters");
+    .withMessage("Username must be between 4 and 10 characters");
 };
 
 const emailRules = (field = "email", optional = false) => {

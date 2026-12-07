@@ -44,7 +44,7 @@ const updateUsername = async (req, res, next) => {
       req.body.username,
     );
     return res.status(200).json({
-      sucess: true,
+      success: true,
       message: "Username updated successfully",
       user,
     });
@@ -58,7 +58,7 @@ const updateProfile = async (req, res, next) => {
     const user = await userService.updateProfile(req.user.id, req.body);
     return res.status(200).json({
       success: true,
-      message: "Password updated successfully",
+      message: "Profile updated successfully",
       user,
     });
   } catch (err) {
