@@ -8,7 +8,7 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "build": "prisma generate",
-    "migrate:depoly": "prisma migrate deploy"
+    "migrate:deploy": "prisma migrate deploy"
   },
   "repository": {
     "type": "git",
